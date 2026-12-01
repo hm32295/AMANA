@@ -1,0 +1,411 @@
+/* AMANA – أمانة Design System & Bootstrap 5 RTL Overrides */
+:root {
+  --amana-primary: #0f3d6e;
+  --amana-primary-dark: #0a2a4d;
+  --amana-primary-soft: #eef4fb;
+  --amana-secondary: #0d7377;
+  --amana-secondary-soft: #eaf6f6;
+  --amana-accent: #c58b2b;
+  --amana-bg: #f6f8fb;
+  --amana-surface: #ffffff;
+  --amana-border: #e2e8f0;
+  --amana-text: #182230;
+  --amana-muted: #5b6778;
+  --amana-success: #136f46;
+  --amana-warning: #a15c07;
+  --amana-danger: #b42318;
+  --amana-info: #0f569c;
+  --amana-sidebar-w: 268px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--amana-bg);
+  color: var(--amana-text);
+  font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: 'IBM Plex Mono', 'Cairo', monospace;
+}
+
+.amana-btn-primary {
+  background-color: var(--amana-primary);
+  border-color: var(--amana-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.amana-btn-primary:hover,
+.amana-btn-primary:focus {
+  background-color: var(--amana-primary-dark);
+  border-color: var(--amana-primary-dark);
+  color: #fff;
+}
+
+.amana-btn-secondary {
+  background-color: var(--amana-secondary);
+  border-color: var(--amana-secondary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.amana-btn-secondary:hover,
+.amana-btn-secondary:focus {
+  background-color: #09595c;
+  border-color: #09595c;
+  color: #fff;
+}
+
+/* Shell Layout */
+.amana-admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.amana-sidebar {
+  width: var(--amana-sidebar-w);
+  background: #0b2442;
+  color: #e6eef8;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1030;
+}
+
+.amana-sidebar .nav-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #8ba5c6;
+  padding: 0.9rem 1rem 0.35rem;
+}
+
+.amana-sidebar .sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.56rem 1rem;
+  margin: 0.1rem 0.55rem;
+  border-radius: 0.5rem;
+  color: #d6e2f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.amana-sidebar .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.amana-sidebar .sidebar-link.active {
+  background: var(--amana-secondary);
+  color: #ffffff;
+}
+
+.amana-main-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.amana-topbar {
+  background: var(--amana-surface);
+  border-bottom: 1px solid var(--amana-border);
+  padding: 0.75rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.amana-content-area {
+  padding: 1.25rem;
+  max-width: 1480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Surfaces & Cards */
+.amana-card {
+  background: var(--amana-surface);
+  border: 1px solid var(--amana-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 61, 110, 0.04);
+}
+
+.amana-card-header {
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--amana-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.amana-card-body {
+  padding: 1.15rem;
+}
+
+/* Clean KPI Stat Tile */
+.amana-kpi-card {
+  background: var(--amana-surface);
+  border: 1px solid var(--amana-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  height: 100%;
+}
+
+.amana-kpi-label {
+  font-size: 0.82rem;
+  color: var(--amana-muted);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.amana-kpi-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--amana-text);
+  line-height: 1.25;
+}
+
+.amana-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--amana-muted);
+  margin-top: 0.25rem;
+}
+
+/* Unboxed clean semantic status indicator */
+.amana-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.amana-status-text.tone-success {
+  color: var(--amana-success);
+}
+.amana-status-text.tone-warning {
+  color: var(--amana-warning);
+}
+.amana-status-text.tone-danger {
+  color: var(--amana-danger);
+}
+.amana-status-text.tone-info {
+  color: var(--amana-info);
+}
+.amana-status-text.tone-muted {
+  color: var(--amana-muted);
+}
+
+.amana-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Tables */
+.amana-table thead th {
+  background-color: #f8fafc;
+  color: #3b4758;
+  font-size: 0.81rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--amana-border);
+  padding: 0.75rem 0.85rem;
+  white-space: nowrap;
+}
+
+.amana-table tbody td {
+  padding: 0.72rem 0.85rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 0.89rem;
+}
+
+.amana-table tbody tr:hover {
+  background-color: #f9fbfd;
+}
+
+/* Search Dropdown (Admin only) */
+.amana-search-select {
+  position: relative;
+}
+
+.amana-search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  background: var(--amana-surface);
+  border: 1px solid var(--amana-border);
+  border-radius: 0.65rem;
+  box-shadow: 0 10px 25px rgba(15, 61, 110, 0.12);
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 1050;
+}
+
+.amana-search-item {
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.amana-search-item:hover {
+  background: var(--amana-primary-soft);
+}
+
+/* Simplified Distributor Shell */
+.amana-dist-shell {
+  min-height: 100vh;
+  background: var(--amana-bg);
+  padding-bottom: 5.5rem;
+}
+
+.amana-dist-header {
+  background: var(--amana-primary);
+  color: #fff;
+  padding: 0.85rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.amana-dist-nav-bar {
+  background: #ffffff;
+  border-top: 1px solid var(--amana-border);
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 1030;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.amana-dist-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.55rem 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--amana-muted);
+  text-decoration: none;
+  border-top: 2px solid transparent;
+}
+
+.amana-dist-nav-link.active {
+  color: var(--amana-primary);
+  border-top-color: var(--amana-primary);
+  background: #f5f9ff;
+}
+
+@media (min-width: 992px) {
+  .amana-dist-nav-bar {
+    position: static;
+    border-top: 0;
+    border-bottom: 1px solid var(--amana-border);
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.35rem 1rem;
+  }
+
+  .amana-dist-nav-link {
+    flex-direction: row;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.86rem;
+    border-top: 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .amana-dist-nav-link.active {
+    border-bottom-color: var(--amana-primary);
+  }
+
+  .amana-dist-shell {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Mobile Sidebar Drawer */
+@media (max-width: 991.98px) {
+  .amana-sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+  }
+
+  [dir='ltr'] .amana-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .amana-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Analytics Bar Charts */
+.amana-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e9eff6;
+  overflow: hidden;
+}
+
+.amana-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amana-primary), var(--amana-secondary));
+}
+
+/* Print Styles */
+@media print {
+  .no-print,
+  .amana-sidebar,
+  .amana-topbar,
+  .amana-dist-nav-bar,
+  .amana-dist-header {
+    display: none !important;
+  }
+
+  body,
+  .amana-content-area {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .amana-card {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+}
